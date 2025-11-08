@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cozy Cat Gallery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="meow-section">
+    <h1 class="meow-container">Cozy Cat Gallery</h1>
+    <div class="meow-grid">
+      <div class="meow-box"><img src="./assets/00ef383f1d9f680508396e8924b1dcd4.jpg" loading="lazy" alt="Mèo 1"></div>
+      <div class="meow-box"><img src="./assets/286150a531fe5e008eea0fe8fc2442ce.jpg" loading="lazy" alt="Mèo 2"></div>
+      <div class="meow-box"><img src="./assets/4a460a5f0851be5a7c8ef2200e110203.jpg" loading="lazy" alt="Mèo 3"></div>
+      <div class="meow-box"><img src="./assets/903ea8c26adb7bbb8358b3dcb7c52743 (1).jpg" loading="lazy" alt="Mèo 4"></div>
+      <div class="meow-box"><img src="./assets/a680d42594af454963fb609f723d319a.jpg" loading="lazy" alt="Mèo 5"></div>
+      <div class="meow-box"><img src="./assets/aa3f8e4f2c7338900edeb199136a10df.jpg" loading="lazy" alt="Mèo 6"></div>
+      <div class="meow-box"><img src="./assets/b8112007ae366603861a29a3f1d99e40.jpg" loading="lazy" alt="Mèo 7"></div>
+      <div class="meow-box"><img src="./assets/bb3489cb7f17402b728dcd1cb28088a5.jpg" loading="lazy" alt="Mèo 8"></div>
+      <div class="meow-box"><img src="./assets/c811cde53ee3941e48796d632edf95eb.jpg" loading="lazy" alt="Mèo 9"></div>
+      <div class="meow-box"><img src="./assets/f159d0a3293a838aba7d19d2abd844e9.jpg" loading="lazy" alt="Mèo 10"></div>
+      <div class="meow-box"><img src="./assets/f94b0f017fd9f93a608b393274973b26.jpg" loading="lazy" alt="Mèo 11"></div>
+      <div class="meow-box"><img src="./assets/249b4a6c546fef2fcacea73387f080bd.jpg" loading="lazy" alt="Mèo 12"></div>
+    </div>
+  </main>
+
+  <div class="meow-modal" id="meowModal" aria-hidden="true" role="dialog">
+    <div class="meow-modal-inner" role="document">
+      <button id="meowClose" class="meow-close" aria-label="Đóng">×</button>
+      <figure class="meow-figure">
+        <img id="meowModalImg" class="meow-modal-img" alt="">
+        <figcaption id="meowCaption" class="meow-caption"></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('meowModal');
+    const modalImg = document.getElementById('meowModalImg');
+    const caption = document.getElementById('meowCaption');
+    const closeBtn = document.getElementById('meowClose');
+    const imgs = document.querySelectorAll('.meow-box img');
+
+    imgs.forEach(img => {
+    if (img.complete) img.classList.add('is-loaded');
+    else img.onload = () => img.classList.add('is-loaded');
+
+    img.addEventListener('click', () => {
+        modal.setAttribute('aria-hidden', 'false');
+        modalImg.src = img.src;
+        modalImg.alt = img.alt || 'Mèo đáng yêu';
+        modalImg.classList.add('is-loaded');
+        caption.textContent = img.alt || 'Mèo đáng yêu';
+        document.body.style.overflow = 'hidden';
+    });
+    });
+
+    function closeModal() {
+    modal.setAttribute('aria-hidden', 'true');
+    modalImg.src = '';
+    modalImg.alt = '';
+    modalImg.classList.remove('is-loaded');
+    caption.textContent = '';
+    document.body.style.overflow = '';
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  </script>
+</body>
+</html>
